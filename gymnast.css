@@ -1,0 +1,76 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  height: 400px;
+}
+
+/* The Elastic Stage */
+.stage {
+  position: absolute;
+  bottom: 50px;
+  width: 100%;
+  height: 10px;
+  background: linear-gradient(90deg, #036df8, hsl(56, 98%, 48%), hwb(322 2% 4%));
+  box-shadow: 0 5px 15px rgba(0, 170, 255, 0.5);
+}
+
+/* Gymnast Container & Movement */
+.gymnast {
+  position: absolute;
+  bottom: 60px;
+  width: 50px;
+  height: 80px;
+  /* Animation 1: Moving left to right across the screen */
+  animation: travel 6s linear infinite;
+}
+
+.gymnast div {
+  position: absolute;
+  background: hsl(0, 98%, 50%);
+  border-radius: 10px;
+}
+
+/* Gymnast Body Parts */
+.head { width: 15px; height: 15px; top: 0; left: 17px; border-radius: 50% !important; }
+.body { width: 6px; height: 35px; top: 15px; left: 22px; }
+.arm { width: 25px; height: 5px; top: 20px; transform-origin: left; }
+.leg { width: 30px; height: 6px; top: 45px; transform-origin: left; }
+
+.arm.left { left: 25px; transform: rotate(-40deg); }
+.arm.right { left: 25px; transform: rotate(220deg); }
+.leg.left { left: 25px; transform: rotate(70deg); }
+.leg.right { left: 25px; transform: rotate(110deg); }
+
+/* Keyframes for the Cross-Screen Movement + Flipping */
+@keyframes travel {
+  0% {
+    left: -10%;
+    transform: rotate(0deg);
+  }
+  100% {
+    left: 110%;
+    /* The 1440deg makes him do 4 full backflips while moving */
+    transform: rotate(1440deg);
+  }
+}
+
+/* Subtle Stage "Bounce" effect */
+.stage {
+  animation: vibrate 0.2s infinite;
+}
+
+@keyframes vibrate {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(2px); }
+  100% { transform: translateY(0); }
+}
